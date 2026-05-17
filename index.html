@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ayaan | Web Developer</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+body{background:#0a0a0a;color:#e8e8e8;font-family:'Segoe UI',sans-serif;min-height:100vh;overflow-x:hidden;cursor:none;}
+#cursor-ball{width:10px;height:10px;background:#ffffff;border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);}
+#cursor-ring{width:36px;height:36px;border:1.5px solid rgba(255,255,255,0.5);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:left 0.12s ease,top 0.12s ease;}
+nav{position:fixed;top:0;left:0;right:0;padding:1.2rem 3rem;display:flex;justify-content:space-between;align-items:center;z-index:100;border-bottom:0.5px solid rgba(255,255,255,0.07);background:rgba(10,10,10,0.85);backdrop-filter:blur(10px);}
+.logo{font-size:1.1rem;font-weight:600;letter-spacing:0.05em;color:#fff;}
+.logo span{color:#7f77dd;}
+nav ul{list-style:none;display:flex;gap:2rem;}
+nav ul li a{color:#aaa;text-decoration:none;font-size:0.85rem;letter-spacing:0.05em;transition:color 0.2s;}
+nav ul li a:hover{color:#fff;}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 3rem;position:relative;}
+.hero-tag{font-size:0.75rem;letter-spacing:0.2em;color:#7f77dd;text-transform:uppercase;margin-bottom:1.2rem;}
+.hero h1{font-size:clamp(2.5rem,6vw,5rem);font-weight:700;line-height:1.1;color:#fff;margin-bottom:1.5rem;}
+.hero h1 span{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,0.3);}
+.hero p{font-size:1rem;color:#888;max-width:480px;line-height:1.7;margin-bottom:2.5rem;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn{padding:0.75rem 2rem;border-radius:50px;font-size:0.85rem;font-weight:500;letter-spacing:0.05em;text-decoration:none;transition:all 0.2s;cursor:none;border:none;display:inline-block;}
+.btn-primary{background:#7f77dd;color:#fff;}
+.btn-primary:hover{background:#9f97ed;transform:translateY(-2px);}
+.btn-outline{background:transparent;color:#ccc;border:0.5px solid rgba(255,255,255,0.2);}
+.btn-outline:hover{border-color:#fff;color:#fff;transform:translateY(-2px);}
+.scroll-hint{position:absolute;bottom:2.5rem;left:3rem;font-size:0.72rem;color:#444;letter-spacing:0.15em;text-transform:uppercase;}
+section{padding:6rem 3rem;}
+.section-label{font-size:0.72rem;letter-spacing:0.2em;color:#7f77dd;text-transform:uppercase;margin-bottom:0.75rem;}
+.section-title{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:600;color:#fff;margin-bottom:3rem;}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;}
+.about-text p{color:#888;line-height:1.8;margin-bottom:1rem;font-size:0.95rem;}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+.stat-card{background:#111;border:0.5px solid rgba(255,255,255,0.07);border-radius:12px;padding:1.5rem;}
+.stat-number{font-size:2rem;font-weight:700;color:#7f77dd;}
+.stat-label{font-size:0.78rem;color:#555;margin-top:0.3rem;letter-spacing:0.05em;}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;}
+.project-card{background:#111;border:0.5px solid rgba(255,255,255,0.07);border-radius:16px;padding:2rem;transition:border-color 0.2s,transform 0.2s;cursor:none;text-decoration:none;display:block;}
+.project-card:hover{border-color:rgba(127,119,221,0.4);transform:translateY(-4px);}
+.project-card.featured{border-color:rgba(127,119,221,0.3);}
+.project-num{font-size:0.72rem;color:#444;letter-spacing:0.15em;margin-bottom:1rem;}
+.project-title{font-size:1.1rem;font-weight:600;color:#fff;margin-bottom:0.75rem;}
+.project-desc{font-size:0.85rem;color:#666;line-height:1.6;margin-bottom:1.5rem;}
+.tags{display:flex;flex-wrap:wrap;gap:0.5rem;}
+.tag{font-size:0.72rem;padding:0.3rem 0.75rem;border-radius:50px;background:rgba(127,119,221,0.1);color:#7f77dd;letter-spacing:0.05em;}
+.live-badge{font-size:0.68rem;padding:0.25rem 0.65rem;border-radius:50px;background:rgba(29,158,117,0.15);color:#1d9e75;letter-spacing:0.05em;margin-left:0.5rem;}
+.project-link{font-size:0.78rem;color:#7f77dd;margin-top:1rem;display:inline-block;letter-spacing:0.05em;}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem;}
+.skill-item{background:#111;border:0.5px solid rgba(255,255,255,0.07);border-radius:10px;padding:1.2rem 1rem;text-align:center;transition:border-color 0.2s;cursor:none;}
+.skill-item:hover{border-color:rgba(127,119,221,0.4);}
+.skill-name{font-size:0.85rem;color:#ccc;font-weight:500;}
+.contact-box{background:#111;border:0.5px solid rgba(255,255,255,0.07);border-radius:20px;padding:4rem 3rem;max-width:620px;margin:0 auto;}
+.contact-box h2{font-size:2rem;color:#fff;margin-bottom:0.5rem;}
+.contact-box .sub{color:#555;font-size:0.9rem;margin-bottom:2.5rem;}
+.form-group{margin-bottom:1.2rem;}
+.form-group label{display:block;font-size:0.78rem;color:#666;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.5rem;}
+.form-group input,.form-group textarea{width:100%;background:#0a0a0a;border:0.5px solid rgba(255,255,255,0.1);border-radius:10px;padding:0.85rem 1rem;color:#e8e8e8;font-size:0.9rem;font-family:inherit;outline:none;transition:border-color 0.2s;resize:none;cursor:none;}
+.form-group input:focus,.form-group textarea:focus{border-color:rgba(127,119,221,0.6);}
+.form-group textarea{height:120px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.submit-btn{width:100%;padding:1rem;background:#7f77dd;color:#fff;border:none;border-radius:50px;font-size:0.9rem;font-weight:500;letter-spacing:0.05em;cursor:none;transition:all 0.2s;margin-top:0.5rem;}
+.submit-btn:hover{background:#9f97ed;transform:translateY(-2px);}
+.form-success{display:none;text-align:center;padding:2rem 0;}
+.form-success p{color:#7f77dd;font-size:1rem;margin-top:0.5rem;}
+.form-success .tick{font-size:2.5rem;}
+footer{padding:2rem 3rem;border-top:0.5px solid rgba(255,255,255,0.07);display:flex;justify-content:space-between;align-items:center;}
+footer p{color:#444;font-size:0.8rem;}
+.divider{height:0.5px;background:rgba(255,255,255,0.05);margin:0 3rem;}
+</style>
+</head>
+<body>
+
+<div id="cursor-ball"></div>
+<div id="cursor-ring"></div>
+
+<nav>
+  <div class="logo">A<span>.</span>AYAAN</div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <p class="hero-tag">Web Developer — India</p>
+  <h1>I build websites<br>that <span>stand out.</span></h1>
+  <p>Hey, I'm Ayaan. I create clean, modern websites with a sharp eye for design. Based in India, building for the world.</p>
+  <div class="hero-btns">
+    <a href="#projects" class="btn btn-primary">View Work</a>
+    <a href="#contact" class="btn btn-outline">Get in Touch</a>
+  </div>
+  <p class="scroll-hint">↓ scroll to explore</p>
+</section>
+
+<div class="divider"></div>
+
+<section id="about">
+  <p class="section-label">About Me</p>
+  <div class="about-grid">
+    <div class="about-text">
+      <p class="section-title" style="margin-bottom:1.5rem">16 year old,<br>building the web.</p>
+      <p>I'm Ayaan, a self-taught web developer from India. I have a passion for creating beautiful, functional websites that leave an impression.</p>
+      <p>I work with the latest tools and AI to bring ideas to life — fast, clean, and with great attention to detail.</p>
+    </div>
+    <div class="stats">
+      <div class="stat-card"><div class="stat-number">1</div><div class="stat-label">Live Project</div></div>
+      <div class="stat-card"><div class="stat-number">16</div><div class="stat-label">Years Old</div></div>
+      <div class="stat-card"><div class="stat-number">∞</div><div class="stat-label">Ideas to Build</div></div>
+      <div class="stat-card"><div class="stat-number">IN</div><div class="stat-label">Based in India</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="projects">
+  <p class="section-label">Work</p>
+  <p class="section-title">Projects</p>
+  <div class="projects-grid">
+
+    <a href="https://bazario07.netlify.app/" target="_blank" class="project-card featured">
+      <p class="project-num">01 <span class="live-badge">● Live</span></p>
+      <p class="project-title">Bazario</p>
+      <p class="project-desc">A full-service digital growth agency — offering website design, AI automation, e-commerce, and SEO. My first live enterprise.</p>
+      <div class="tags">
+        <span class="tag">Enterprise</span>
+        <span class="tag">Web Design</span>
+        <span class="tag">AI Automation</span>
+        <span class="tag">Digital Agency</span>
+      </div>
+      <p class="project-link">Visit site →</p>
+    </a>
+
+    <div class="project-card">
+      <p class="project-num">02</p>
+      <p class="project-title">Coming Soon</p>
+      <p class="project-desc">More projects in the works. Check back soon for something exciting.</p>
+      <div class="tags"><span class="tag">TBA</span></div>
+    </div>
+
+    <div class="project-card">
+      <p class="project-num">03</p>
+      <p class="project-title">Coming Soon</p>
+      <p class="project-desc">Always building, always learning. New work dropping soon.</p>
+      <div class="tags"><span class="tag">TBA</span></div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="skills">
+  <p class="section-label">Skills</p>
+  <p class="section-title">What I work with</p>
+  <div class="skills-grid">
+    <div class="skill-item"><p class="skill-name">HTML / CSS</p></div>
+    <div class="skill-item"><p class="skill-name">UI Design</p></div>
+    <div class="skill-item"><p class="skill-name">AI Tools</p></div>
+    <div class="skill-item"><p class="skill-name">Responsive Design</p></div>
+    <div class="skill-item"><p class="skill-name">Dark Themes</p></div>
+    <div class="skill-item"><p class="skill-name">Web Animation</p></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="contact">
+  <div class="contact-box">
+    <p class="section-label">Contact</p>
+    <h2>Let's work together.</h2>
+    <p class="sub">Have a project in mind? Drop a message below.</p>
+    <div id="contact-form-wrap">
+      <form id="contact-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Name</label>
+            <input type="text" name="name" placeholder="Your name" required />
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="email" placeholder="your@email.com" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Subject</label>
+          <input type="text" name="subject" placeholder="What's this about?" />
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea name="message" placeholder="Tell me about your project..." required></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Send Message</button>
+      </form>
+      <div class="form-success" id="form-success">
+        <div class="tick">✓</div>
+        <p>Message sent! I'll get back to you soon.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Ayaan. All rights reserved.</p>
+  <p>Made with love in India</p>
+</footer>
+
+<script>
+const ball = document.getElementById('cursor-ball');
+const ring = document.getElementById('cursor-ring');
+document.addEventListener('mousemove', (e) => {
+  ball.style.left = e.clientX + 'px';
+  ball.style.top = e.clientY + 'px';
+  ring.style.left = e.clientX + 'px';
+  ring.style.top = e.clientY + 'px';
+});
+
+const form = document.getElementById('contact-form');
+const success = document.getElementById('form-success');
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = form.querySelector('.submit-btn');
+  btn.textContent = 'Sending...';
+  btn.disabled = true;
+  try {
+    const res = await fetch('https://formspree.io/f/maqkwwyz', {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    });
+    if (res.ok) {
+      form.style.display = 'none';
+      success.style.display = 'block';
+    } else {
+      btn.textContent = 'Something went wrong. Try again.';
+      btn.disabled = false;
+    }
+  } catch {
+    btn.textContent = 'Error. Try again.';
+    btn.disabled = false;
+  }
+});
+</script>
+
+</body>
+</html>
